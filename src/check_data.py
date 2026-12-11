@@ -23,18 +23,15 @@ def main():
             for y in YEARS
         ]
         full_df = pd.concat(csv_list, ignore_index=True)
-
-        # Dam bao cot khoa collision_index luon o dang chuoi (str) dong nhat
         full_df["collision_index"] = full_df["collision_index"].astype(str)
 
         out_path = os.path.join(PROC_DIR, f"{t}_2021_2025.parquet")
         full_df.to_parquet(out_path, index=False)
 
-        # Kiem chung khop 100% so voi tong 5 file CSV goc
         total_csv_rows = sum(len(df) for df in csv_list)
         total_csv_cells = sum(df.count().sum() for df in csv_list)
-        assert len(full_df) == total_csv_rows, f"Loi lech dong o bang {t}!"
-        assert full_df.count().sum() == total_csv_cells, f"Loi lech o du lieu o bang {t}!"
+        assert len(full_df) == total_csv_rows, f"Loi lech dong o bang {t}"
+        assert full_df.count().sum() == total_csv_cells, f"Loi lech o du lieu o bang {t}"
 
         data[t] = full_df
         print(
@@ -94,13 +91,10 @@ def main():
         minus1_total = (df == -1).sum().sum()
         print(f"- {name:<9}: NaN = {nan_total:,} o | Ma (-1) = {minus1_total:,} o")
 
-        # Liet ke top 5 cot co ty le ma (-1) cao nhat
-        minus1_pct = ((df == -1).mean() * 100)
+        minus1_pct = (df == -1).mean() * 100
         top_minus1 = minus1_pct[minus1_pct > 0].sort_values(ascending=False).head(5)
         for col_name, pct in top_minus1.items():
             print(f"    * {col_name:<45}: {pct:>6.2f}% ma (-1)")
-
-    print("\n[OK] HOAN TAT XAC THUC DU LIEU TUAN 1 - SAN SANG CHO EDA (TUAN 2)!")
 
 
 if __name__ == "__main__":
