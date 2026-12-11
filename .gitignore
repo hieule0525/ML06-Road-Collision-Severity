@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+ 
+# Bo qua du lieu tho va du lieu da xu ly 
+data/raw/ 
+data/processed/ 
+*.csv 
+*.parquet 
+*.xlsx 

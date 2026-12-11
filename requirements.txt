@@ -1,0 +1,10 @@
+pandas
+numpy
+pyarrow
+matplotlib
+seaborn
+scikit-learn
+lightgbm
+shap
+folium
+streamlit
