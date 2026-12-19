@@ -1,0 +1,221 @@
+{
+    "project": "ML06",
+    "stage": "Week 3 Feature Engineering",
+    "target_column": "is_ksi",
+    "id_column": "collision_index",
+    "year_column": "collision_year",
+    "split_column": "split",
+    "train_years": [
+        2021,
+        2022,
+        2023
+    ],
+    "validation_years": [
+        2024
+    ],
+    "test_years": [
+        2025
+    ],
+    "subgroup_columns": [
+        "collision_injury_based",
+        "urban_or_rural_area"
+    ],
+    "spatial_parameters": {
+        "grid_size": 0.1,
+        "alpha": 20.0,
+        "method": "historical_temporal_encoding"
+    },
+    "spatial_auxiliary_columns": [
+        "spatial_grid_id",
+        "latitude",
+        "longitude"
+    ],
+    "spatial_missing_history_fill": -1,
+    "junction_not_applicable_code": -1,
+    "rules": [
+        "Use only feature_columns as model input X.",
+        "Fit preprocessing transformations on Train only.",
+        "Do not use metadata or target as model features.",
+        "Do not replace every -1 code globally with NaN.",
+        "Use a fixed fill value for missing spatial history.",
+        "Rebuild spatial history features within each temporal CV fold.",
+        "Keep Test 2025 isolated until Week 4."
+    ],
+    "feature_sets": {
+        "A": {
+            "file": "data/processed/week3_ablation/features_A_collision.parquet",
+            "feature_columns": [
+                "road_type",
+                "speed_limit",
+                "junction_detail",
+                "junction_control",
+                "light_conditions",
+                "weather_conditions",
+                "road_surface_conditions",
+                "urban_or_rural_area",
+                "number_of_vehicles",
+                "sin_hour",
+                "cos_hour",
+                "is_night_weekend",
+                "season"
+            ],
+            "categorical_features": [
+                "road_type",
+                "junction_detail",
+                "junction_control",
+                "light_conditions",
+                "weather_conditions",
+                "road_surface_conditions",
+                "urban_or_rural_area",
+                "season"
+            ],
+            "binary_features": [
+                "is_night_weekend"
+            ],
+            "numerical_features": [
+                "speed_limit",
+                "number_of_vehicles",
+                "sin_hour",
+                "cos_hour"
+            ],
+            "metadata_columns": [
+                "collision_index",
+                "collision_year",
+                "is_ksi",
+                "collision_injury_based",
+                "hour",
+                "split"
+            ],
+            "number_of_features": 13
+        },
+        "B": {
+            "file": "data/processed/week3_ablation/features_B_collision_vehicle.parquet",
+            "feature_columns": [
+                "road_type",
+                "speed_limit",
+                "junction_detail",
+                "junction_control",
+                "light_conditions",
+                "weather_conditions",
+                "road_surface_conditions",
+                "urban_or_rural_area",
+                "number_of_vehicles",
+                "sin_hour",
+                "cos_hour",
+                "is_night_weekend",
+                "season",
+                "has_motorcycle",
+                "has_cycle",
+                "has_goods",
+                "min_driver_age",
+                "max_driver_age",
+                "n_vehicle_types",
+                "has_unknown_vehicle_type"
+            ],
+            "categorical_features": [
+                "road_type",
+                "junction_detail",
+                "junction_control",
+                "light_conditions",
+                "weather_conditions",
+                "road_surface_conditions",
+                "urban_or_rural_area",
+                "season"
+            ],
+            "binary_features": [
+                "is_night_weekend",
+                "has_motorcycle",
+                "has_cycle",
+                "has_goods",
+                "has_unknown_vehicle_type"
+            ],
+            "numerical_features": [
+                "speed_limit",
+                "number_of_vehicles",
+                "sin_hour",
+                "cos_hour",
+                "min_driver_age",
+                "max_driver_age",
+                "n_vehicle_types"
+            ],
+            "metadata_columns": [
+                "collision_index",
+                "collision_year",
+                "is_ksi",
+                "collision_injury_based",
+                "hour",
+                "split"
+            ],
+            "number_of_features": 20
+        },
+        "C": {
+            "file": "data/processed/week3_ablation/features_C_collision_vehicle_spatial.parquet",
+            "feature_columns": [
+                "road_type",
+                "speed_limit",
+                "junction_detail",
+                "junction_control",
+                "light_conditions",
+                "weather_conditions",
+                "road_surface_conditions",
+                "urban_or_rural_area",
+                "number_of_vehicles",
+                "sin_hour",
+                "cos_hour",
+                "is_night_weekend",
+                "season",
+                "has_motorcycle",
+                "has_cycle",
+                "has_goods",
+                "min_driver_age",
+                "max_driver_age",
+                "n_vehicle_types",
+                "has_unknown_vehicle_type",
+                "spatial_history_count",
+                "spatial_ksi_rate",
+                "spatial_grid_missing"
+            ],
+            "categorical_features": [
+                "road_type",
+                "junction_detail",
+                "junction_control",
+                "light_conditions",
+                "weather_conditions",
+                "road_surface_conditions",
+                "urban_or_rural_area",
+                "season"
+            ],
+            "binary_features": [
+                "is_night_weekend",
+                "has_motorcycle",
+                "has_cycle",
+                "has_goods",
+                "has_unknown_vehicle_type",
+                "spatial_grid_missing"
+            ],
+            "numerical_features": [
+                "speed_limit",
+                "number_of_vehicles",
+                "sin_hour",
+                "cos_hour",
+                "min_driver_age",
+                "max_driver_age",
+                "n_vehicle_types",
+                "spatial_history_count",
+                "spatial_ksi_rate"
+            ],
+            "metadata_columns": [
+                "collision_index",
+                "collision_year",
+                "is_ksi",
+                "collision_injury_based",
+                "hour",
+                "split",
+                "spatial_grid_id",
+                "latitude",
+                "longitude"
+            ],
+            "number_of_features": 23
+        }
+    }
+}
