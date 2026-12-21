@@ -1,0 +1,5 @@
+model,candidate,params,mean_ap,mean_recall20
+LightGBM,0,"{""learning_rate"": 0.05, ""n_estimators"": 200, ""num_leaves"": 15}",0.4076997190448552,0.35757380975139663
+HistGradientBoosting,0,"{""early_stopping"": false, ""learning_rate"": 0.08, ""max_iter"": 150, ""max_leaf_nodes"": 15}",0.40575292474360336,0.35582716328990405
+Random Forest,0,"{""max_depth"": 12, ""min_samples_leaf"": 10, ""n_estimators"": 200}",0.4004653239649147,0.3495524800686811
+Logistic Regression,0,"{""C"": 1.0, ""max_iter"": 500, ""solver"": ""lbfgs""}",0.3727998788169632,0.33300127604324953

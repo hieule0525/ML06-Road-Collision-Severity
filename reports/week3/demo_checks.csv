@@ -1,0 +1,4 @@
+case,model_version,estimated_ksi_probability,priority,threshold,note
+Dòng H8 tương đương,ML06-week3-C-LightGBM-seed42,0.6625564735635482,Cao,0.4972808529181402,Thử nghiệm học tập: điểm chưa hiệu chỉnh; ngưỡng F1 Train không phải top 20%.
+Ô lưới mới,ML06-week3-C-LightGBM-seed42,0.7045641910350935,Cao,0.4972808529181402,Thử nghiệm học tập: điểm chưa hiệu chỉnh; ngưỡng F1 Train không phải top 20%.
+Thiếu GPS và tuổi,ML06-week3-C-LightGBM-seed42,0.6647873578497465,Cao,0.4972808529181402,Thử nghiệm học tập: điểm chưa hiệu chỉnh; ngưỡng F1 Train không phải top 20%.
